@@ -1483,7 +1483,9 @@
                     link.href = url;
                     link.download = nomeDisplay || nomeArquivo;
                     link.style.display = 'none';
-                    link.target = '_blank'; // Abrir em nova aba como fallback
+                    // Sem target="_blank": no iPhone a aba nova não herda o session_token
+                    // (sessionStorage é por aba) e cai na tela de login. A URL já vem com
+                    // Content-Disposition: attachment, então baixa sem sair da página.
                     
                     // Adicionar ao DOM
                     document.body.appendChild(link);
